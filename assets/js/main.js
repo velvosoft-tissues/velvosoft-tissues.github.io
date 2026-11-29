@@ -158,8 +158,14 @@
       });
     });
     if (filters.length && location.hash) {
-      var target = $('.filter[data-filter="' + location.hash.slice(1) + '"]');
+      var h = location.hash.slice(1);
+      var target = $('.filter[data-filter="' + h + '"]');
+      var prod = document.getElementById(h);
+      if (!target && prod && prod.hasAttribute("data-product")) {
+        target = $('.filter[data-filter="' + prod.getAttribute("data-cat") + '"]');
+      }
       if (target) target.click();
+      if (prod) setTimeout(function () { prod.scrollIntoView({ block: "center" }); prod.classList.add("in"); }, 50);
     }
   }
 
@@ -285,6 +291,35 @@
     });
   }
 
+
+  /* ---------- gallery lightbox ---------- */
+  function initLightbox() {
+    var links = $all("[data-lightbox]");
+    if (!links.length) return;
+    var box = document.createElement("div");
+    box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Photo viewer");
+    box.innerHTML = "<button class='lb-close' type='button' aria-label='Close'>×</button><button class='lb-prev' type='button' aria-label='Previous'>‹</button><img alt=''><p></p><button class='lb-next' type='button' aria-label='Next'>›</button>";
+    document.body.appendChild(box);
+    var img = $("img", box), cap = $("p", box), cur = 0, last = null;
+    function show(i) {
+      cur = (i + links.length) % links.length;
+      img.src = links[cur].getAttribute("href");
+      img.alt = cap.textContent = links[cur].getAttribute("data-caption") || "";
+    }
+    function close() { box.classList.remove("open"); if (last) last.focus(); }
+    links.forEach(function (a, i) {
+      a.addEventListener("click", function (e) { e.preventDefault(); last = a; show(i); box.classList.add("open"); $(".lb-close", box).focus(); });
+    });
+    $(".lb-close", box).addEventListener("click", close);
+    $(".lb-prev", box).addEventListener("click", function () { show(cur - 1); });
+    $(".lb-next", box).addEventListener("click", function () { show(cur + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1);
+    });
+  }
+
   /* ---------- reveal on scroll ---------- */
   function initReveal() {
     var els = $all(".reveal");
@@ -296,7 +331,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    initNav(); initWaFloat(); initProducts(); initEnquiryPage(); initContactForm(); initReveal(); updateBadges();
+    initNav(); initWaFloat(); initProducts(); initEnquiryPage(); initContactForm(); initLightbox(); initReveal(); updateBadges();
     var y = $("[data-year]"); if (y) y.textContent = new Date().getFullYear();
   });
   window.addEventListener("storage", updateBadges);
