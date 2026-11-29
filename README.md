@@ -27,3 +27,16 @@ shadow). Re-run it after adding new photos to the media folder:
 
 The bear mascot (`assets/img/mascot.webp`) was cut out from the Velvosoft
 "Buy 3 Get 1 Free" poster.
+
+## Light / dark mode
+
+The theme follows the visitor's device setting and can be switched with the moon/sun
+button in the header (saved in the browser). Colours are CSS variables in
+`assets/css/style.css`; dark values are under `html[data-theme="dark"]`.
+
+## Languages
+
+English (root), Kannada (`/kn/`) and Hindi (`/hi/`). Translations live in
+`i18n/src/<lang>-*.json`; run `python3 i18n/merge.py` then `python3 build.py`.
+Any untranslated text falls back to English and is listed in `i18n/missing-<lang>.txt`.
+Blog articles are English only. Enquiry messages sent to the sales team stay in English.

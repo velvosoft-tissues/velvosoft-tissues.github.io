@@ -6,6 +6,7 @@ All page content lives in this file. Edit the data below, then run:
 The generated .html files are what GitHub Pages serves.
 """
 import json
+import re
 from html import escape
 from pathlib import Path
 
@@ -71,7 +72,7 @@ PRODUCTS = [
          desc="Compact and neat napkins for events, snacks, cafés and casual gatherings.",
          specs=[("Size", "22×22 cm"), ("Ply", "Single or double"), ("Finish", "Plain or custom printed")],
          unit="packs", featured=True),
-    dict(id="custom-printed-napkins", name="Custom Branded Napkins & Tissue Boxes", cat="napkins", img="real/facial-angle.jpg", img2="real/facial-box-table.jpg",
+    dict(id="custom-printed-napkins", name="Custom Branded Napkins & Tissue Boxes", cat="napkins", img="real/facial-stack.jpg", img2="real/facial-box-table.jpg",
          desc="Napkins and tissue boxes printed with your logo, brand name or design, so every table and counter carries your brand.",
          specs=[("Sizes", "22×22, 27×27, 30×30 cm"), ("Ply", "Single or double"), ("Print", "Logo, name or artwork on napkins and boxes")],
          unit="packs", featured=True),
@@ -228,9 +229,86 @@ POSTS = [
 NAV = [("index.html", "Home"), ("products.html", "Products"), ("customization.html", "Custom Branding"),
        ("about.html", "About"), ("gallery.html", "Gallery"), ("blog/index.html", "Blog"), ("contact.html", "Contact")]
 
+# ---------------------------------------------------------------- languages
+LANGS = [("en", "English", ""), ("kn", "ಕನ್ನಡ", "kn/"), ("hi", "हिन्दी", "hi/")]
+TRANSLATED = ["index.html", "products.html", "customization.html", "about.html", "contact.html", "enquiry.html", "faq.html", "gallery.html"]
+LANG = {"code": "en", "prefix": ""}          # set per build pass
+EXTRA_FONTS = {"kn": "&family=Noto+Sans+Kannada:wght@400;500;600;700", "hi": "&family=Noto+Sans+Devanagari:wght@400;500;600;700"}
+I18N = {}
+MISSING = {}
+# Strings used by assets/js/main.js; translated per language and injected as window.VS_T.
+JS_STRINGS = ["Added", "to your enquiry list.", "View list →", "Your enquiry list is empty.",
+              "Browse our products and tap “Add to enquiry” to build your list.", "Browse products", "Remove",
+              "Size, ply, or other notes (optional)", "Decrease", "Increase", "Quantity",
+              "Add at least one product, or describe what you need in the message box.", "Please enter your name.",
+              "Please enter a valid phone number.", "Remove all products from your enquiry list?",
+              "Please fill in your name and message.", "Switch to dark mode", "Switch to light mode", "Close", "Previous", "Next"]
+
+
+def load_i18n():
+    for code, _, _ in LANGS[1:]:
+        f = ROOT / "i18n" / f"{code}.json"
+        I18N[code] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def tr(text):
+    """Translate one string for the current language (English fallback)."""
+    code = LANG["code"]
+    if code == "en":
+        return text
+    key = text.strip()
+    if not key or not re.search(r"[A-Za-z]", key):
+        return text
+    val = I18N.get(code, {}).get(key)
+    if val is None and key.startswith("Quantity of "):
+        name = I18N.get(code, {}).get(key[12:])
+        q = I18N.get(code, {}).get("Quantity")
+        if name and q:
+            val = f"{q}: {name}"
+    if val is None:
+        MISSING.setdefault(code, set()).add(key)
+        return text
+    lead = text[:len(text) - len(text.lstrip())]
+    trail = text[len(text.rstrip()):]
+    return lead + val + trail
+
+
+TRANSLATABLE_ATTRS = re.compile(r'\b(alt|placeholder|aria-label|title|data-caption)="([^"]*)"')
+META_CONTENT = re.compile(r'(<meta (?:name="description"|property="og:title"|property="og:description") content=")([^"]*)(")')
+
+
+def translate_html(html):
+    """Swap visible text and accessible attributes; scripts and styles are left alone."""
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", html, flags=re.S)
+    out = []
+    for part in parts:
+        if part.startswith("<script") or part.startswith("<style"):
+            out.append(part)
+            continue
+        part = re.sub(r">([^<>]+)<", lambda m: ">" + tr(m.group(1)) + "<", part)
+        part = TRANSLATABLE_ATTRS.sub(lambda m: f'{m.group(1)}="{tr(m.group(2))}"', part)
+        part = META_CONTENT.sub(lambda m: m.group(1) + tr(m.group(2)) + m.group(3), part)
+        out.append(part)
+    html = "".join(out)
+    # links to translated pages stay inside this language folder
+    pages = "|".join(re.escape(p) for p in TRANSLATED)
+    html = re.sub(r'href="\.\./(' + pages + r')', r'href="\1', html)
+    return html
+
+
+def lang_url(base, path, prefix):
+    target = path if path in TRANSLATED else "index.html"
+    return base + prefix + target
+
 
 def head(title, desc, base, path, extra_ld=None):
-    canonical = SITE_URL + ("" if path == "index.html" else path)
+    pre = LANG["prefix"]
+    canonical = SITE_URL + pre + ("" if path == "index.html" else path)
+    alternates = ""
+    if path in TRANSLATED:
+        alternates = "".join(f'<link rel="alternate" hreflang="{c}" href="{SITE_URL}{pf}{"" if path == "index.html" else path}">\n' for c, _, pf in LANGS)
+        alternates += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{"" if path == "index.html" else path}">\n'
+    fonts = EXTRA_FONTS.get(LANG["code"], "")
     ld = {
         "@context": "https://schema.org", "@type": "Organization", "name": "Velvosoft",
         "url": SITE_URL, "logo": SITE_URL + "assets/img/logo.jpg", "email": BRAND["email"],
@@ -242,24 +320,26 @@ def head(title, desc, base, path, extra_ld=None):
     lds = [ld] + ([extra_ld] if extra_ld else [])
     ld_html = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in lds)
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{LANG['code']}">
 <head>
 <meta charset="utf-8">
+<script>(function(){{try{{var t=localStorage.getItem("vs-theme");if(t!=="light"&&t!=="dark"){{t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}}document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{canonical}">
-<meta property="og:type" content="website">
+{alternates}<meta property="og:type" content="website">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE_URL}assets/img/real/hero.jpg">
 <meta name="theme-color" content="#1d7cc4">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700{fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{base}assets/css/style.css">
 {ld_html}
 </head>
@@ -272,22 +352,40 @@ def header(base, path):
         active = ' class="active" aria-current="page"' if href == path or (href == "blog/index.html" and path.startswith("blog/")) else ""
         links.append(f'<a href="{base}{href}"{active}>{label}</a>')
     phone = BRAND["phones"][0]
-    return f"""<body data-base="{base}">
+    lbase = "" if LANG["code"] != "en" and path in TRANSLATED else base
+    opts = "".join(f'<option value="{lang_url(base, path, pf)}"{" selected" if c == LANG["code"] else ""} lang="{c}">{name}</option>' for c, name, pf in LANGS)
+    tools = f"""<div class="tools">
+    <div class="lang"><label class="sr-only" for="lang-select">Language</label><select id="lang-select" data-lang-select aria-label="Choose language">{opts}</select></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>"""
+    return f"""<body data-base="{base}" data-lbase="{lbase}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="container">
   <span class="tb-hide">Tissue &amp; hygiene product manufacturer · Bengaluru, India</span>
   <span class="tb-links"><a href="tel:+{phone[1]}">{phone[0]}</a><a href="mailto:{BRAND['email']}">{BRAND['email']}</a></span>
 </div></div>
 <header class="site-header"><div class="container">
-  <a class="brand" href="{base}index.html" aria-label="Velvosoft home"><img src="{base}assets/img/logo.jpg" alt="Velvosoft – No more mess!" width="150" height="50"></a>
+  <a class="brand" href="{base}index.html" aria-label="Velvosoft home"><img class="logo-light" src="{base}assets/img/logo.png" alt="Velvosoft – No more mess!" width="150" height="50"><img class="logo-dark" src="{base}assets/img/logo-dark.png" alt="Velvosoft – No more mess!" width="150" height="50"></a>
   <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="site-nav" aria-label="Main">
     {''.join(links)}
     <a class="btn btn-primary btn-sm enquiry-link" href="{base}enquiry.html">Enquiry list <span class="badge" data-enquiry-count data-count="0">0</span></a>
   </nav>
+  {tools}
 </div></header>
 <main id="main">
 """
+
+
+def js_strings():
+    if LANG["code"] == "en":
+        return ""
+    d = {k: I18N.get(LANG["code"], {}).get(k) for k in JS_STRINGS}
+    for k, v in d.items():
+        if v is None:
+            MISSING.setdefault(LANG["code"], set()).add(k)
+    d = {k: v for k, v in d.items() if v}
+    return '<script>window.VS_T=' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + ';</script>\n'
 
 
 def footer(base):
@@ -324,17 +422,22 @@ def footer(base):
   <div class="wa-menu" id="wa-menu"><p>Chat with our sales team on WhatsApp</p>{wa_links}</div>
   <button class="wa-btn" aria-label="Chat on WhatsApp" aria-expanded="false" aria-controls="wa-menu">{WA_SVG}</button>
 </div>
-<script src="{base}assets/js/main.js" defer></script>
+{js_strings()}<script src="{base}assets/js/main.js" defer></script>
 </body>
 </html>
 """
 
 
 def page(path, title, desc, body, extra_ld=None):
-    depth = path.count("/")
-    base = "../" * depth
+    if LANG["code"] != "en" and path not in TRANSLATED:
+        return None
+    out_path = LANG["prefix"] + path
+    base = "../" * out_path.count("/")
     html = head(title, desc, base, path, extra_ld) + header(base, path) + body.replace("{base}", base) + footer(base)
-    out = ROOT / path
+    if LANG["code"] != "en":
+        html = translate_html(html)
+        path = out_path
+    out = ROOT / out_path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     return path
@@ -448,7 +551,7 @@ def stores_section():
 
 GALLERY = [
     ("Tissues", [("real/facial-front.jpg", "Velvosoft soft face tissues, 2 ply, 100 pulls"), ("real/facial-stack.jpg", "Facial tissue boxes"),
-                 ("real/facial-angle.jpg", "Facial tissue box with the Velvosoft bear"), ("real/facial-box-table.jpg", "Facial tissue box"),
+                 ("real/facial-box-table.jpg", "Facial tissue box"),
                  ("real/facial-boxes-table.jpg", "Facial tissue box, front"), ("real/napkins.jpg", "Soft napkins, 30 × 30 cm"),
                  ("real/napkins-2.jpg", "Soft napkins pack"), ("real/toilet-2.jpg", "Velvosoft toilet roll"), ("real/toilet.jpg", "Toilet roll packs"),
                  ("real/kitchen-2.jpg", "Velvosoft kitchen towel"), ("real/kitchen.jpg", "Kitchen towel roll"),
@@ -600,7 +703,7 @@ def build_products():
 def build_custom():
     body = page_hero("Custom branding", "Building your brand has never been easier. We help cafés, restaurants, hotels, salons, event planners and companies create custom tissues that leave a lasting impression.", "Custom Branding") + f"""
 <section class="section"><div class="container split">
-  <img src="{{base}}assets/img/real/facial-angle.jpg" alt="Velvosoft branded facial tissue box" loading="lazy">
+  <img src="{{base}}assets/img/real/facial-box-table.jpg" alt="Velvosoft branded facial tissue box" loading="lazy">
   <div>
     <span class="eyebrow">What you can customise</span><h2>Tissues made your way</h2>
     <ul class="checklist">
@@ -831,10 +934,25 @@ def build_404():
     return "404.html"
 
 
-def main():
+def build_pages():
     paths = [build_home(), build_products(), build_custom(), build_about(), build_contact(), build_enquiry(), build_faq(), build_gallery()]
-    paths += build_blog()
-    build_404()
+    if LANG["code"] == "en":
+        paths += build_blog()
+        build_404()
+    return [p for p in paths if p]
+
+
+def main():
+    load_i18n()
+    paths = []
+    for code, _, prefix in LANGS:
+        LANG.update(code=code, prefix=prefix)
+        paths += build_pages()
+    LANG.update(code="en", prefix="")
+    for code, keys in MISSING.items():
+        print(f"[{code}] {len(keys)} strings missing a translation (English shown)")
+        (ROOT / "i18n").mkdir(exist_ok=True)
+        (ROOT / "i18n" / f"missing-{code}.txt").write_text("\n".join(sorted(keys)) + "\n", encoding="utf-8")
     urls = "".join(f"<url><loc>{SITE_URL}{'' if p == 'index.html' else p}</loc></url>" for p in paths if p != "enquiry.html")
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")

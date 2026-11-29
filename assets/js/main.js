@@ -21,6 +21,8 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function t(str) { return (window.VS_T && window.VS_T[str]) || str; }
+  function lbase() { return document.body.getAttribute("data-lbase") || ""; }
   function clampQty(v) { v = parseInt(v, 10); return isNaN(v) || v < 1 ? 1 : Math.min(v, 100000); }
 
   /* ---------- enquiry storage ---------- */
@@ -141,8 +143,7 @@
           img: b.getAttribute("data-img") || "",
           qty: qtyInput ? clampQty(qtyInput.value) : 1
         });
-        var base = document.body.getAttribute("data-base") || "";
-        toast("Added <b>" + esc(b.getAttribute("data-name")) + "</b> to your enquiry list. <a href='" + base + "enquiry.html'>View list →</a>");
+        toast(esc(t("Added")) + " <b>" + esc(b.getAttribute("data-name")) + "</b> " + esc(t("to your enquiry list.")) + " <a href='" + lbase() + "enquiry.html'>" + esc(t("View list →")) + "</a>");
       });
     });
 
@@ -197,18 +198,18 @@
     function render() {
       var items = load();
       if (!items.length) {
-        list.innerHTML = "<div class='empty'><img class='mascot' src='" + base + "assets/img/mascot-sm.webp' alt='' width='140' style='width:140px;margin:0 auto 12px'><p><b>Your enquiry list is empty.</b></p><p>Browse our products and tap “Add to enquiry” to build your list.</p><a class='btn btn-primary' href='" + base + "products.html'>Browse products</a></div>";
+        list.innerHTML = "<div class='empty'><img class='mascot' src='" + base + "assets/img/mascot-sm.webp' alt='' width='140' style='width:140px;margin:0 auto 12px'><p><b>" + esc(t("Your enquiry list is empty.")) + "</b></p><p>" + esc(t("Browse our products and tap “Add to enquiry” to build your list.")) + "</p><a class='btn btn-primary' href='" + lbase() + "products.html'>" + esc(t("Browse products")) + "</a></div>";
         return;
       }
       list.innerHTML = items.map(function (i, idx) {
         return "<div class='enq-item' data-idx='" + idx + "'>" +
           (i.img ? "<img src='" + esc(base + i.img) + "' alt=''>" : "<span></span>") +
           "<div><h3>" + esc(i.name) + "</h3>" +
-          "<div class='enq-controls'><div class='qty'><button type='button' data-step='-' aria-label='Decrease'>−</button>" +
-          "<input type='number' min='1' value='" + clampQty(i.qty) + "' aria-label='Quantity'><button type='button' data-step='+' aria-label='Increase'>+</button></div>" +
+          "<div class='enq-controls'><div class='qty'><button type='button' data-step='-' aria-label='" + esc(t("Decrease")) + "'>−</button>" +
+          "<input type='number' min='1' value='" + clampQty(i.qty) + "' aria-label='" + esc(t("Quantity")) + "'><button type='button' data-step='+' aria-label='" + esc(t("Increase")) + "'>+</button></div>" +
           "<span class='unit'>" + esc(i.unit) + "</span></div>" +
-          "<input class='note-in' type='text' maxlength='160' placeholder='Size, ply, or other notes (optional)' value='" + esc(i.note || "") + "'></div>" +
-          "<button class='remove' type='button'>Remove</button></div>";
+          "<input class='note-in' type='text' maxlength='160' placeholder='" + esc(t("Size, ply, or other notes (optional)")) + "' value='" + esc(i.note || "") + "'></div>" +
+          "<button class='remove' type='button'>" + esc(t("Remove")) + "</button></div>";
       }).join("");
 
       $all(".enq-item", list).forEach(function (row) {
@@ -245,9 +246,9 @@
         message: form.elements.message.value.trim()
       };
       var problem = "";
-      if (!load().length && !d.message) problem = "Add at least one product, or describe what you need in the message box.";
-      else if (!d.name) problem = "Please enter your name.";
-      else if (!/^[+\d][\d\s-]{7,}$/.test(d.phone)) problem = "Please enter a valid phone number.";
+      if (!load().length && !d.message) problem = t("Add at least one product, or describe what you need in the message box.");
+      else if (!d.name) problem = t("Please enter your name.");
+      else if (!/^[+\d][\d\s-]{7,}$/.test(d.phone)) problem = t("Please enter a valid phone number.");
       if (problem) { err.textContent = problem; err.classList.add("show"); return null; }
       err.classList.remove("show");
       return d;
@@ -265,7 +266,7 @@
     });
     var clear = $("#clear-list");
     if (clear) clear.addEventListener("click", function () {
-      if (confirm("Remove all products from your enquiry list?")) { save([]); render(); }
+      if (confirm(t("Remove all products from your enquiry list?"))) { save([]); render(); }
     });
     form.addEventListener("submit", function (e) { e.preventDefault(); });
   }
@@ -282,7 +283,7 @@
       var email = form.elements.email.value.trim();
       var topic = form.elements.topic.value;
       var message = form.elements.message.value.trim();
-      if (!name || !message) { err.textContent = "Please fill in your name and message."; err.classList.add("show"); return; }
+      if (!name || !message) { err.textContent = t("Please fill in your name and message."); err.classList.add("show"); return; }
       err.classList.remove("show");
       var body = "Hello Velvosoft,\n\n" + message + "\n\nName: " + name +
         (form.elements.company.value.trim() ? "\nCompany: " + form.elements.company.value.trim() : "") +
@@ -298,7 +299,7 @@
     if (!links.length) return;
     var box = document.createElement("div");
     box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Photo viewer");
-    box.innerHTML = "<button class='lb-close' type='button' aria-label='Close'>×</button><button class='lb-prev' type='button' aria-label='Previous'>‹</button><img alt=''><p></p><button class='lb-next' type='button' aria-label='Next'>›</button>";
+    box.innerHTML = "<button class='lb-close' type='button' aria-label='" + esc(t("Close")) + "'>×</button><button class='lb-prev' type='button' aria-label='" + esc(t("Previous")) + "'>‹</button><img alt=''><p></p><button class='lb-next' type='button' aria-label='" + esc(t("Next")) + "'>›</button>";
     document.body.appendChild(box);
     var img = $("img", box), cap = $("p", box), cur = 0, last = null;
     function show(i) {
@@ -320,6 +321,41 @@
     });
   }
 
+  /* ---------- theme (light / dark) ---------- */
+  function initTheme() {
+    var root = document.documentElement;
+    function apply(theme, save) {
+      root.setAttribute("data-theme", theme);
+      $all("[data-theme-toggle]").forEach(function (b) {
+        b.setAttribute("aria-label", t(theme === "dark" ? "Switch to light mode" : "Switch to dark mode"));
+        b.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      });
+      if (save) { try { localStorage.setItem("vs-theme", theme); } catch (e) {} }
+    }
+    apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+    $all("[data-theme-toggle]").forEach(function (b) {
+      b.addEventListener("click", function () { apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true); });
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onChange = function (e) {
+        var saved = null; try { saved = localStorage.getItem("vs-theme"); } catch (x) {}
+        if (!saved) apply(e.matches ? "dark" : "light", false);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+    }
+  }
+
+  /* ---------- language switcher ---------- */
+  function initLang() {
+    $all("[data-lang-select]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        var url = sel.value;
+        if (/^(\.\.\/)*([a-z]{2}\/)?[a-z0-9\-\/]+\.html$/.test(url)) location.href = url + location.hash;
+      });
+    });
+  }
+
   /* ---------- reveal on scroll ---------- */
   function initReveal() {
     var els = $all(".reveal");
@@ -331,7 +367,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    initNav(); initWaFloat(); initProducts(); initEnquiryPage(); initContactForm(); initLightbox(); initReveal(); updateBadges();
+    initTheme(); initLang(); initNav(); initWaFloat(); initProducts(); initEnquiryPage(); initContactForm(); initLightbox(); initReveal(); updateBadges();
     var y = $("[data-year]"); if (y) y.textContent = new Date().getFullYear();
   });
   window.addEventListener("storage", updateBadges);
