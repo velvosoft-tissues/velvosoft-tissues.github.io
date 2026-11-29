@@ -63,73 +63,73 @@ CATEGORIES = [
 CAT_NAME = {c[0]: c[1] for c in CATEGORIES}
 
 PRODUCTS = [
-    dict(id="regular-napkins", name="Regular Soft Table Napkins", cat="napkins", img="media/napkins-30cm.jpg", img2="media/napkins-pack.jpg",
+    dict(id="regular-napkins", name="Regular Soft Table Napkins", cat="napkins", img="real/napkins.jpg", img2="real/napkins-2.jpg",
          desc="Soft and absorbent napkins for everyday use at homes, offices, restaurants and caterers.",
          specs=[("Sizes", "27×27 cm, 30×30 cm (custom sizes on request)"), ("Ply", "Single or double"), ("Material", "Biodegradable, absorbent")],
          unit="packs", featured=True),
-    dict(id="party-napkins", name="Snack / Party Napkins", cat="napkins", img="media/napkins-open.jpg", img2="products/party-napkins.jpg",
+    dict(id="party-napkins", name="Snack / Party Napkins", cat="napkins", img="real/napkins-2.jpg",
          desc="Compact and neat napkins for events, snacks, cafés and casual gatherings.",
          specs=[("Size", "22×22 cm"), ("Ply", "Single or double"), ("Finish", "Plain or custom printed")],
          unit="packs", featured=True),
-    dict(id="custom-printed-napkins", name="Custom Branded Napkins & Tissue Boxes", cat="napkins", img="products/custom-printed.jpg", img2="media/facial-box-angle.jpg",
+    dict(id="custom-printed-napkins", name="Custom Branded Napkins & Tissue Boxes", cat="napkins", img="real/facial-angle.jpg", img2="real/facial-box-table.jpg",
          desc="Napkins and tissue boxes printed with your logo, brand name or design, so every table and counter carries your brand.",
          specs=[("Sizes", "22×22, 27×27, 30×30 cm"), ("Ply", "Single or double"), ("Print", "Logo, name or artwork on napkins and boxes")],
          unit="packs", featured=True),
-    dict(id="cube-napkins", name="Cube Napkins", cat="napkins", img="products/cube-napkins.jpg",
+    dict(id="cube-napkins", name="Cube Napkins", cat="napkins", img=None,
          desc="Stylish and convenient napkins designed for table use and quick access.",
          specs=[("Use", "Restaurants, cafés, hotels"), ("Finish", "Plain or branded packaging")],
          unit="packs"),
-    dict(id="facial-tissue-box", name="Soft Facial Tissue Box", cat="facial", img="media/facial-box.jpg", img2="media/facial-boxes-stack.jpg",
+    dict(id="facial-tissue-box", name="Soft Facial Tissue Box", cat="facial", img="real/facial-front.jpg", img2="real/facial-stack.jpg",
          desc="Ultra-gentle facial tissues in a neat box. Brings comfort to the home, office or car.",
          specs=[("Ply", "2 ply"), ("Pulls", "100 pulls (100 × 2 sheets)"), ("Sheet size", "19 × 20 cm"), ("Branding", "Custom box printing available")],
          unit="boxes", featured=True),
-    dict(id="facial-tissue-refills", name="Soft Facial Tissue Refills", cat="facial", img="products/facial-tissue-refills.jpg",
+    dict(id="facial-tissue-refills", name="Soft Facial Tissue Refills", cat="facial", img=None,
          desc="Soft facial tissue refill packs that are gentle on skin and easy on the budget.",
          specs=[("Ply", "Single or double"), ("Pack", "Soft refill pouch")],
          unit="packs"),
-    dict(id="toilet-rolls", name="Toilet Rolls", cat="rolls", img="media/toilet-roll.jpg", img2="media/toilet-roll-pack.jpg",
+    dict(id="toilet-rolls", name="Toilet Rolls", cat="rolls", img="real/toilet-2.jpg", img2="real/toilet.jpg",
          desc="Gentle, hygienic and safe for daily use, in different weights for personal and commercial needs.",
          specs=[("Ply", "Single or double"), ("Weights", "Multiple options"), ("Use", "Homes, offices, hotels")],
          unit="rolls", featured=True),
-    dict(id="kitchen-towels", name="Kitchen Towels", cat="rolls", img="media/kitchen-towel.jpg", img2="media/kitchen-towel-2.jpg",
+    dict(id="kitchen-towels", name="Kitchen Towels", cat="rolls", img="real/kitchen-2.jpg", img2="real/kitchen.jpg",
          desc="Strong, absorbent kitchen rolls for spills, cleaning and food service.",
          specs=[("Use", "Kitchens, restaurants, food service"), ("Pack", "Single and multi-roll packs")],
          unit="rolls"),
-    dict(id="m-fold-towels", name="M-Fold Hand Towels", cat="rolls", img="products/m-fold-towels.jpg",
+    dict(id="m-fold-towels", name="M-Fold Hand Towels", cat="rolls", img=None,
          desc="Hand towels that dispense one sheet at a time, for washrooms in offices, malls and hospitals.",
          specs=[("Fold", "M-fold"), ("Use", "Washroom dispensers")],
          unit="packs"),
-    dict(id="jumbo-rolls", name="Jumbo Rolls (JRT / HRT)", cat="rolls", img="media/toilet-rolls-stack.jpg",
+    dict(id="jumbo-rolls", name="Jumbo Rolls (JRT / HRT)", cat="rolls", img=None,
          desc="High-capacity jumbo toilet rolls and hand roll towels for commercial and bulk use.",
          specs=[("Types", "JRT (jumbo toilet roll), HRT (hand roll towel)"), ("Use", "High-traffic washrooms")],
          unit="rolls"),
-    dict(id="combo-pack", name="Combo Pack", cat="rolls", img="media/toilet-rolls-stack.jpg",
+    dict(id="combo-pack", name="Combo Pack", cat="rolls", img="real/combo.jpg",
          desc="A value pack that combines our popular tissue products. Ask us for the current combination.",
          specs=[("Includes", "Mix of tissue products"), ("Ideal for", "Homes and small offices")],
          unit="packs"),
-    dict(id="scrubex", name="Scrubex Dishwash Liquid", cat="hygiene", img="media/scrubex.jpg", img2="media/scrubex-use.jpg",
+    dict(id="scrubex", name="Scrubex Dishwash Liquid", cat="hygiene", img="real/scrubex.jpg",
          desc="2× stain removal with the extra power of lemon. Cuts through tough grease, removes food odour and leaves utensils sparkling clean.",
          specs=[("Type", "Dishwash liquid"), ("Fragrance", "Lemon"), ("Use", "Utensils, plates, cookware")],
          unit="bottles", featured=True),
-    dict(id="shinex", name="Shinex Glass Cleaner", cat="hygiene", img="media/shinex.jpg", img2="media/shinex-use.jpg",
+    dict(id="shinex", name="Shinex Glass Cleaner", cat="hygiene", img="real/shinex.jpg",
          desc="Glass and multi-surface cleaner in a trigger spray, for a streak-free shine on all glass surfaces.",
          specs=[("Type", "Glass &amp; multi-surface cleaner"), ("Pack", "Trigger spray bottle"), ("Use", "Windows, mirrors, glass tops")],
          unit="bottles"),
-    dict(id="sanitex", name="Sanitex Toilet Cleaner", cat="hygiene", img="media/sanitex.jpg", img2="media/sanitex-use.jpg",
+    dict(id="sanitex", name="Sanitex Toilet Cleaner", cat="hygiene", img="real/sanitex.jpg",
          desc="Advanced, power-packed formula that removes tough stains, fights germs and leaves a sparkling clean surface.",
          specs=[("Type", "Toilet cleaner"), ("Pack", "Angled-neck bottle"), ("Benefits", "Removes stains, fights germs")],
          unit="bottles"),
-    dict(id="proex", name="Proex Bathroom Cleaner", cat="hygiene", img="media/proex.jpg", img2="media/proex-use.jpg",
+    dict(id="proex", name="Proex Bathroom Cleaner", cat="hygiene", img="real/proex.jpg",
          desc="2× more power. Removes stains, germs and odour from toilet bowls, sinks and bathroom surfaces.",
          specs=[("Type", "Bathroom cleaner"), ("Use", "Toilet bowls, sinks, tiles"), ("Benefits", "Removes stains, germs, odour")],
          unit="bottles"),
-    dict(id="mopex", name="Mopex Floor Cleaner", cat="hygiene", img="media/mopex.jpg", img2="media/mopex-use.jpg",
+    dict(id="mopex", name="Mopex Floor Cleaner", cat="hygiene", img="real/mopex.jpg", img2="real/mopex-blue.jpg",
          desc="Disinfectant surface cleaner for everyday mopping, safe for marble, granite and tiles.",
          specs=[("Type", "Disinfectant floor cleaner"), ("Suitable for", "Marble, granite, tiles")],
          unit="bottles"),
 ]
 
-CAT_IMG = {"napkins": "media/napkins-30cm.jpg", "facial": "media/facial-box.jpg", "rolls": "media/toilet-roll.jpg", "hygiene": "media/homecare-lineup.jpg"}
+CAT_IMG = {"napkins": "real/napkins.jpg", "facial": "real/facial-front.jpg", "rolls": "real/kitchen-2.jpg", "hygiene": "real/homecare-lineup.jpg"}
 
 INDUSTRIES = [("🍽️", "Restaurants & cafés"), ("🏨", "Hotels"), ("🏢", "Offices"), ("🏥", "Hospitals & clinics"),
               ("💇", "Salons & spas"), ("🎉", "Events & caterers"), ("🛒", "Retail & supermarkets"), ("🏠", "Homes")]
@@ -160,7 +160,7 @@ FAQS = [
 
 # ---------------------------------------------------------------- blog
 POSTS = [
-    dict(slug="choosing-the-right-tissue-for-your-restaurant", date="2026-11-30", img="media/napkins-30cm.jpg",
+    dict(slug="choosing-the-right-tissue-for-your-restaurant", date="2026-11-30", img="real/blog-napkins.jpg",
          title="How to Choose the Right Tissue Products for Your Restaurant",
          excerpt="Napkin size, ply, dispensers and branding: a practical guide to stocking your restaurant with the right tissue products.",
          body="""
@@ -180,7 +180,7 @@ POSTS = [
 <p>Printing your logo on napkins is an inexpensive way to put your brand in front of every guest, and in their photos. It works well for cafés, cloud kitchens and event caterers.</p>
 <div class="note"><b>Tip:</b> Buy in bulk from a manufacturer to get consistent quality and a better price per pack than retail.</div>
 """),
-    dict(slug="why-custom-printed-napkins-build-your-brand", date="2026-11-30", img="products/custom-printed.jpg",
+    dict(slug="why-custom-printed-napkins-build-your-brand", date="2026-11-30", img="real/blog-branding.jpg",
          title="Why Custom-Printed Napkins Are Good for Your Brand",
          excerpt="Your logo on a napkin reaches every guest. Here is why businesses choose branded tissues, and how to get started.",
          body="""
@@ -199,7 +199,7 @@ POSTS = [
 <li>We manufacture and deliver your order.</li></ol>
 <div class="note">Send us your requirement on WhatsApp or by email from our <a href="../customization.html">Custom Branding</a> page and we will help you plan it.</div>
 """),
-    dict(slug="tissue-ply-and-types-explained", date="2026-11-30", img="products/combo-pack.jpg",
+    dict(slug="tissue-ply-and-types-explained", date="2026-11-30", img="real/blog-types.jpg",
          title="Tissue Types Explained: Napkins, Facial Tissues, Rolls and Towels",
          excerpt="What is the difference between a napkin and a facial tissue, or a JRT and an HRT? A simple guide to tissue products.",
          body="""
@@ -253,7 +253,7 @@ def head(title, desc, base, path, extra_ld=None):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE_URL}assets/img/hero.jpg">
+<meta property="og:image" content="{SITE_URL}assets/img/real/hero.jpg">
 <meta name="theme-color" content="#1d7cc4">
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
@@ -349,10 +349,15 @@ def page_hero(title, text, crumb):
 
 def product_card(p):
     specs = "".join(f"<li><b>{k}</b><span>{v}</span></li>" for k, v in p["specs"])
-    img = "assets/img/" + p["img"]
-    alt_img = f'<img class="alt" src="{{base}}assets/img/{p["img2"]}" alt="" loading="lazy">' if p.get("img2") else ""
+    if p["img"]:
+        img = "assets/img/" + p["img"]
+        alt_img = f'<img class="alt" src="{{base}}assets/img/{p["img2"]}" alt="" loading="lazy">' if p.get("img2") else ""
+        media = f"""<div class="product-img{' has-alt' if alt_img else ''}"><img src="{{base}}{img}" alt="{escape(p['name'])}" loading="lazy" width="1000" height="1000">{alt_img}</div>"""
+    else:
+        img = "assets/img/mascot-sm.webp"
+        media = f"""<div class="product-img placeholder"><img src="{{base}}{img}" alt="" loading="lazy" width="278" height="320"><span>Ask us for product photos and samples</span></div>"""
     return f"""<article class="product reveal" id="{p['id']}" data-product data-cat="{p['cat']}">
-  <div class="product-img{' has-alt' if alt_img else ''}"><img src="{{base}}{img}" alt="{escape(p['name'])}" loading="lazy" width="700" height="700">{alt_img}</div>
+  {media}
   <div class="product-body">
     <span class="product-cat">{CAT_NAME[p['cat']]}</span>
     <h3>{p['name']}</h3>
@@ -384,6 +389,7 @@ def clients():
 
 def cta(title="Need tissues in bulk?", text="Tell us what you need. We reply with pricing and delivery details, usually within one working day."):
     return f"""<section class="section tight"><div class="container"><div class="cta reveal">
+<img class="mascot mascot-cta" src="{{base}}assets/img/mascot-sm.webp" alt="" width="278" height="320" loading="lazy">
 <div><h2>{title}</h2><p>{text}</p></div>
 <div class="btn-row"><a class="btn btn-light" href="{{base}}products.html">Build your enquiry</a>
 <a class="btn btn-whatsapp" href="https://wa.me/{BRAND['phones'][0][1]}" target="_blank" rel="noopener">{WA_SVG} WhatsApp us</a></div>
@@ -414,7 +420,7 @@ def homecare_section():
         rows.append(f"""<a class="hc-item" href="{{base}}products.html#{pid}"><img src="{{base}}assets/img/{p['img']}" alt="" loading="lazy" width="64" height="64">
 <span><b>{p['name'].split(' ')[0]}</b><small>{kind}</small></span></a>""")
     return f"""<section class="section bg-navy homecare"><div class="container split">
-  <div class="hc-media reveal"><img src="{{base}}assets/img/media/homecare-living.jpg" alt="Velvosoft Home Care range of cleaning liquids" loading="lazy"></div>
+  <div class="hc-media reveal"><img src="{{base}}assets/img/real/homecare-hero.jpg" alt="Velvosoft Home Care range: Mopex, Proex, Scrubex, Shinex and Sanitex" loading="lazy"></div>
   <div>
     <span class="eyebrow" style="color:var(--sky)">New · Velvosoft Home Care</span>
     <h2>Powerful cleaning for every corner of your home</h2>
@@ -432,28 +438,27 @@ def stores_section():
   <div class="stores">
     <figure class="store-video reveal"><video autoplay muted loop playsinline preload="metadata" poster="{base}assets/video/shelf-stocking.jpg" aria-label="Velvosoft products being stocked on a supermarket shelf">
       <source src="{base}assets/video/shelf-stocking.mp4" type="video/mp4"></video></figure>
-    <img class="reveal" src="{base}assets/img/media/shelf-4.jpg" alt="Velvosoft tissue packs on a supermarket shelf" loading="lazy">
-    <img class="reveal" src="{base}assets/img/media/shelf-2.jpg" alt="Velvosoft products in a store aisle" loading="lazy">
-    <img class="reveal" src="{base}assets/img/media/shelf-1.jpg" alt="Tissue aisle stocking Velvosoft" loading="lazy">
+    <img class="reveal" src="{base}assets/img/real/shelf-4.jpg" alt="Velvosoft tissue packs on a supermarket shelf" loading="lazy">
+    <img class="reveal" src="{base}assets/img/real/shelf-2.jpg" alt="Velvosoft products in a store aisle" loading="lazy">
+    <img class="reveal" src="{base}assets/img/real/shelf-1.jpg" alt="Tissue aisle stocking Velvosoft" loading="lazy">
   </div>
   <p class="center" style="margin-top:32px"><a class="btn btn-outline" href="{base}gallery.html">See our gallery</a></p>
 </div></section>"""
 
 
 GALLERY = [
-    ("Tissues", [("media/facial-box.jpg", "Velvosoft soft face tissues box"), ("media/facial-boxes-stack.jpg", "Facial tissue boxes"),
-                 ("media/facial-box-front.jpg", "2 ply, 100 pulls facial tissue box"), ("media/facial-box-side.jpg", "Facial tissue box with mascot"),
-                 ("media/napkins-30cm.jpg", "Soft napkins, 30 × 30 cm"), ("media/napkins-pack-2.jpg", "Soft napkins pack"),
-                 ("media/napkins-open.jpg", "Soft napkins"), ("media/toilet-roll.jpg", "Velvosoft toilet roll"),
-                 ("media/toilet-rolls-stack.jpg", "Toilet rolls in bulk"), ("media/kitchen-towel.jpg", "Velvosoft kitchen towel"),
-                 ("media/kitchen-towel-2.jpg", "Kitchen towel roll"), ("media/kitchen-towel-stack.jpg", "Kitchen towels stacked")]),
-    ("Home Care", [("media/homecare-lineup.jpg", "Velvosoft Home Care range"), ("media/homecare-bathroom.jpg", "Home Care range in the bathroom"),
-                   ("media/scrubex-use.jpg", "Scrubex dishwash liquid"), ("media/shinex-use.jpg", "Shinex glass cleaner"),
-                   ("media/sanitex-use.jpg", "Sanitex toilet cleaner"), ("media/proex-use.jpg", "Proex bathroom cleaner"),
-                   ("media/mopex-use.jpg", "Mopex floor cleaner"), ("media/mopex-blue.jpg", "Mopex floor cleaner, blue"),
-                   ("media/homecare-lineup-2.jpg", "Velvosoft cleaning liquids")]),
-    ("In stores", [("media/shelf-4.jpg", "Velvosoft on a supermarket shelf"), ("media/shelf-1.jpg", "Tissue aisle"),
-                   ("media/shelf-2.jpg", "Store aisle with Velvosoft"), ("media/shelf-3.jpg", "Velvosoft in a store")]),
+    ("Tissues", [("real/facial-front.jpg", "Velvosoft soft face tissues, 2 ply, 100 pulls"), ("real/facial-stack.jpg", "Facial tissue boxes"),
+                 ("real/facial-angle.jpg", "Facial tissue box with the Velvosoft bear"), ("real/facial-box-table.jpg", "Facial tissue box"),
+                 ("real/facial-boxes-table.jpg", "Facial tissue box, front"), ("real/napkins.jpg", "Soft napkins, 30 × 30 cm"),
+                 ("real/napkins-2.jpg", "Soft napkins pack"), ("real/toilet-2.jpg", "Velvosoft toilet roll"), ("real/toilet.jpg", "Toilet roll packs"),
+                 ("real/kitchen-2.jpg", "Velvosoft kitchen towel"), ("real/kitchen.jpg", "Kitchen towel roll"),
+                 ("real/toilet-rolls-stack.jpg", "Toilet rolls in bulk"), ("real/kitchen-towel-stack.jpg", "Kitchen towels stacked")]),
+    ("Home Care", [("real/homecare-lineup.jpg", "Velvosoft Home Care range"), ("real/scrubex.jpg", "Scrubex dishwash liquid"),
+                   ("real/shinex.jpg", "Shinex glass cleaner"), ("real/sanitex.jpg", "Sanitex toilet cleaner"),
+                   ("real/proex.jpg", "Proex bathroom cleaner"), ("real/mopex.jpg", "Mopex floor cleaner"),
+                   ("real/mopex-blue.jpg", "Mopex floor cleaner, blue"), ("real/homecare-lineup-photo.jpg", "Velvosoft cleaning liquids")]),
+    ("In stores", [("real/shelf-4.jpg", "Velvosoft on a supermarket shelf"), ("real/shelf-1.jpg", "Tissue aisle"),
+                   ("real/shelf-2.jpg", "Store aisle with Velvosoft"), ("real/shelf-3.jpg", "Velvosoft in a store")]),
 ]
 VIDEOS = [("shelf-stocking", "Stocking Velvosoft on store shelves"), ("shelf-stocking-2", "Velvosoft in the tissue aisle"),
           ("mascot-stall", "Meet the Velvosoft bear at our stall"), ("event-stall", "Velvosoft stall at a community event")]
@@ -490,7 +495,10 @@ def build_home():
     <div class="btn-row"><a class="btn btn-primary" href="{{base}}products.html">Explore products</a><a class="btn btn-outline" href="{{base}}enquiry.html">Get a bulk quote</a></div>
     <ul class="hero-points"><li>Single &amp; double ply</li><li>Custom printing</li><li>Bulk supply</li></ul>
   </div>
-  <img class="hero-img" src="{{base}}assets/img/media/hero-boxes.jpg" alt="Velvosoft soft facial tissue boxes" width="1000" height="882">
+  <div class="hero-visual">
+    <img class="hero-img" src="{{base}}assets/img/real/hero.jpg" alt="Velvosoft facial tissue boxes, kitchen towel, soft napkins and toilet roll" width="1100" height="1000">
+    <img class="mascot mascot-hero" src="{{base}}assets/img/mascot.webp" alt="Velvosoft bear mascot holding a tissue box" width="556" height="640">
+  </div>
 </div></section>
 
 <section class="section tight"><div class="container strip">
@@ -514,7 +522,7 @@ def build_home():
 {homecare_section()}
 
 <section class="section bg-sand"><div class="container split">
-  <img src="{{base}}assets/img/products/custom-printed.jpg" alt="Velvosoft branded tissue boxes" loading="lazy">
+  <img src="{{base}}assets/img/real/facial-stack.jpg" alt="Velvosoft branded facial tissue boxes" loading="lazy">
   <div>
     <span class="eyebrow">Custom branding</span>
     <h2>Your brand on every napkin</h2>
@@ -556,7 +564,7 @@ def build_home():
     <p><b>Less plastic. Less waste. More responsibility.</b> Because clean hands shouldn't come at the planet's cost.</p>
     <a class="btn btn-outline" href="{{base}}about.html">About Velvosoft</a>
   </div>
-  <img src="{{base}}assets/img/sustainability.jpg" alt="Eco-conscious tissue manufacturing" loading="lazy">
+  <img src="{{base}}assets/img/real/eco-napkins.jpg" alt="Velvosoft biodegradable soft napkins" loading="lazy">
 </div></section>
 
 <section class="section bg-sand"><div class="container">
@@ -583,7 +591,7 @@ def build_products():
 """
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "item": {"@type": "Product", "name": p["name"], "description": p["desc"],
-                                                         "image": SITE_URL + "assets/img/" + p["img"], "brand": {"@type": "Brand", "name": "Velvosoft"}}}
+                                                         "image": SITE_URL + "assets/img/" + (p["img"] or "mascot.webp"), "brand": {"@type": "Brand", "name": "Velvosoft"}}}
         for i, p in enumerate(PRODUCTS)]}
     return page("products.html", "Products | Napkins, Facial Tissues, Rolls & Hygiene Solutions – Velvosoft",
                 "Browse Velvosoft tissue products: table and party napkins, cube napkins, facial tissues, toilet rolls, kitchen towels, M-fold, JRT/HRT and hygiene solutions.", body, ld)
@@ -592,7 +600,7 @@ def build_products():
 def build_custom():
     body = page_hero("Custom branding", "Building your brand has never been easier. We help cafés, restaurants, hotels, salons, event planners and companies create custom tissues that leave a lasting impression.", "Custom Branding") + f"""
 <section class="section"><div class="container split">
-  <img src="{{base}}assets/img/media/facial-box-angle.jpg" alt="Velvosoft branded facial tissue box" loading="lazy">
+  <img src="{{base}}assets/img/real/facial-angle.jpg" alt="Velvosoft branded facial tissue box" loading="lazy">
   <div>
     <span class="eyebrow">What you can customise</span><h2>Tissues made your way</h2>
     <ul class="checklist">
@@ -637,7 +645,7 @@ def build_about():
     <p>From comfort-focused tissue products to effective cleaning solutions, we design our range to deliver reliable performance for homes, businesses and commercial environments.</p>
     <p><b>At Velvosoft, we believe hygiene is not just a product. It is a responsibility we take seriously.</b></p>
   </div>
-  <img src="{{base}}assets/img/about.jpg" alt="Velvosoft facial tissue box" loading="lazy">
+  <img src="{{base}}assets/img/real/facial-boxes-table.jpg" alt="Velvosoft facial tissue box" loading="lazy">
 </div></section>
 <section class="section bg-mist"><div class="container">
   <div class="section-head"><span class="eyebrow">Our values</span><h2>What we stand for</h2></div>
@@ -649,7 +657,7 @@ def build_about():
   </div>
 </div></section>
 <section class="section"><div class="container split">
-  <img src="{{base}}assets/img/handshake.jpg" alt="Velvosoft team with a client" loading="lazy">
+  <img src="{{base}}assets/img/real/shelf-1.jpg" alt="Velvosoft products on a supermarket shelf" loading="lazy">
   <div>
     <span class="eyebrow">Built on trust</span><h2>A partner you can rely on</h2>
     <p>Velvosoft is powered by people who care about quality, deadlines and doing the right thing. Our clients stay with us because we stay responsive and deliver what we promise.</p>
@@ -663,6 +671,15 @@ def build_about():
           ("Crafting products", "Each tissue is made with precision for softness and hygiene."),
           ("Quality testing", "Quality checks make sure every product meets our standards."),
           ("Packing &amp; delivery", "Products are packed in plain or branded packaging and delivered to you.")])}
+</div></section>
+<section class="section bg-mist"><div class="container split">
+  <div class="mascot-feature reveal"><img src="{{base}}assets/img/mascot.webp" alt="The Velvosoft blue bear mascot" width="556" height="640" loading="lazy"></div>
+  <div>
+    <span class="eyebrow">Meet our mascot</span><h2>Say hello to the Velvosoft bear</h2>
+    <p>Our friendly blue bear is on every Velvosoft pack, from facial tissue boxes to napkins, toilet rolls and kitchen towels. Soft, gentle and always ready with a tissue, the bear stands for what we make.</p>
+    <p>Spot the bear on store shelves, or come and meet it in person at our stalls and community events.</p>
+    <a class="btn btn-primary" href="{{base}}gallery.html">See the bear at our events</a>
+  </div>
 </div></section>
 {clients()}
 {testimonials()}
@@ -804,6 +821,7 @@ def build_blog():
 
 def build_404():
     body = f"""<section class="section"><div class="container center">
+<img class="mascot" src="/assets/img/mascot-sm.webp" alt="" width="278" height="320" style="margin:0 auto 20px;width:200px">
 <h1>Page not found</h1><p class="lead">The page you are looking for does not exist or has moved.</p>
 <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="/index.html">Go to home</a><a class="btn btn-outline" href="/products.html">View products</a></div>
 </div></section>"""

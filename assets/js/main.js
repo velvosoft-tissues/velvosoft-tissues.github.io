@@ -197,7 +197,7 @@
     function render() {
       var items = load();
       if (!items.length) {
-        list.innerHTML = "<div class='empty'><p><b>Your enquiry list is empty.</b></p><p>Browse our products and tap “Add to enquiry” to build your list.</p><a class='btn btn-primary' href='" + base + "products.html'>Browse products</a></div>";
+        list.innerHTML = "<div class='empty'><img class='mascot' src='" + base + "assets/img/mascot-sm.webp' alt='' width='140' style='width:140px;margin:0 auto 12px'><p><b>Your enquiry list is empty.</b></p><p>Browse our products and tap “Add to enquiry” to build your list.</p><a class='btn btn-primary' href='" + base + "products.html'>Browse products</a></div>";
         return;
       }
       list.innerHTML = items.map(function (i, idx) {

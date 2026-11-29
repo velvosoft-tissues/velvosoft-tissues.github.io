@@ -339,3 +339,21 @@ details p{color:var(--muted)}
 .lightbox .lb-prev{left:18px;top:50%}
 .lightbox .lb-next{right:18px;top:50%}
 .product[data-cat="hygiene"] .product-img>img:first-child{object-fit:contain;padding:18px}
+
+/* Mascot */
+.mascot{display:block;height:auto;filter:drop-shadow(0 14px 22px rgba(14,42,68,.22))}
+.hero-visual{position:relative}
+.mascot-hero{position:absolute;left:-7%;bottom:-6%;width:36%;animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.cta{position:relative;overflow:visible;padding-left:230px}
+.mascot-cta{position:absolute;left:28px;bottom:0;width:180px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+@media (max-width:760px){.cta{padding:150px 28px 40px}.mascot-cta{left:50%;transform:translateX(-50%);top:-30px;bottom:auto;width:150px}}
+.mascot-feature{display:flex;justify-content:center;background:radial-gradient(circle at 50% 55%,#fff 0,#dcefff 60%,transparent 70%);border-radius:28px}
+.mascot-feature img{width:min(420px,90%)}
+.product-img.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#f3f9fd,#dcecf8)}
+.product-img.placeholder img{width:46%;height:auto;object-fit:contain}
+.product-img.placeholder span{font-size:.85rem;color:var(--muted);font-weight:500}
+.homecare .hc-media img{aspect-ratio:5/4}
+@media (prefers-reduced-motion:reduce){.mascot-hero{animation:none}}
+.hero-img{aspect-ratio:auto;object-fit:contain;background:transparent}
+.split .mascot-feature img{box-shadow:none;border-radius:0;filter:drop-shadow(0 18px 26px rgba(14,42,68,.2))}
